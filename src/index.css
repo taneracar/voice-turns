@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #f5f4ef;
+  --color-panel: #ffffff;
+  --color-ink: #17171a;
+  --color-muted: #5c5c66;
+  --color-line: #e2e0d8;
+  --color-user: #0b6e4f;
+  --color-assistant: #3d4bd6;
+  --color-warn: #a6460b;
+  --color-danger: #b42029;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-paper: #0d0e10;
+    --color-panel: #17181b;
+    --color-ink: #ececf0;
+    --color-muted: #a3a3ae;
+    --color-line: #2b2c31;
+    --color-user: #5fd3a6;
+    --color-assistant: #9aa4ff;
+    --color-warn: #f3a467;
+    --color-danger: #ff8f8f;
+  }
+}
+
+:root {
+  color-scheme: light dark;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+button:not(:disabled) {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-assistant);
+  outline-offset: 2px;
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex h-11 items-center justify-center gap-2 rounded-full bg-ink px-5 text-sm font-medium text-paper transition hover:opacity-90 active:scale-[0.97] disabled:opacity-40;
+  }
+  .btn-ghost {
+    @apply inline-flex h-11 items-center justify-center gap-2 rounded-full border border-line px-5 text-sm text-ink transition hover:bg-ink/5 active:scale-[0.97];
+  }
+  .card {
+    @apply rounded-2xl border border-line bg-panel;
+  }
+}
+
+.pulse {
+  animation: pulse 1.2s ease-in-out infinite;
+}
+@keyframes pulse {
+  50% {
+    opacity: 0.4;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

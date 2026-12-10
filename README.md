@@ -2,6 +2,8 @@
 
 Turn-taking for a voice assistant, from a real microphone, in the browser. It decides when the user **starts talking**, **pauses**, **finishes their turn**, and **talks over the assistant** (barge-in), and it cuts the assistant's audio when they do.
 
+**Live demo:** https://voice-turns.vercel.app (Chrome or Edge recommended; it asks for the microphone, and no audio leaves the tab).
+
 It is the audio half that my earlier [talkback](https://github.com/taneracar/talkback) demo simulated: talkback used a scripted transcript and a fake level meter, and this one runs on real `getUserMedia` audio.
 
 ```
